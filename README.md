@@ -68,6 +68,14 @@ python scoring.py runs/RUN_ID --file data/comparison-30-HASH.jsonl
 
 Replace the placeholders with your local paths. The script checks the sample hash and leaves the strict scores unchanged.
 
+To compare strict relation F1 across the four conditions from saved responses, use the same paths with `--compare-only`. This writes `comparison.csv` and `relation-f1-differences.csv` in the run directory and does not call Ollama.
+
+```bash
+python run_comparison.py --compare-only runs/RUN_ID data/comparison-30-HASH.jsonl
+```
+
+The paired bootstrap resamples abstracts with replacement (10,000 draws by default) and adjusts the intervals for six pairwise comparisons.
+
 ## Dataset
 
 [SciERC](https://nlp.cs.washington.edu/sciIE/) — Yi Luan, Luheng He, Mari Ostendorf and Hannaneh Hajishirzi (2018). [Multi-Task Identification of Entities, Relations, and Coreference for Scientific Knowledge Graph Construction](https://aclanthology.org/D18-1360/). EMNLP.
