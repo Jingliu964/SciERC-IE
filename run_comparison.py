@@ -8,7 +8,7 @@ from pathlib import Path
 
 from extract import run
 from compare_scores import compare
-from rescore import rescore
+from scoring import rescore
 from scierc import unpack
 
 

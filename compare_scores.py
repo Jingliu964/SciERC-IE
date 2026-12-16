@@ -8,9 +8,8 @@ import json
 import random
 from pathlib import Path
 
-from extract import MODES
 from scierc import sentences
-from scoring import annotations, decode
+from scoring import MODES, score_output
 
 
 def counts(predicted, gold):
@@ -45,9 +44,8 @@ def read_scores(folder, data):
             record = json.loads((folder / f"{i}-{mode}.json").read_text())
             if (record["doc"], record["sentence"], record["mode"]) != (doc, sentence, mode):
                 raise ValueError(f"Unexpected sample in {i}-{mode}.json")
-            stage, parsed = decode(record["raw"], len(tokens))
+            stage, (entities, relations), _ = score_output(record["raw"], len(tokens))
             valid_rows += stage == 3
-            entities, relations = annotations(parsed)
             entity_rows.append(counts(entities, gold[0]))
             relation_rows.append(counts(relations, gold[1]))
         results[mode] = (entity_rows, relation_rows, valid_rows / len(samples))

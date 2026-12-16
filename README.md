@@ -58,6 +58,16 @@ The sampler excludes one abstract used for pilot debugging. The command uses the
 
 The sample and manifest stay in `data/`. Predictions and scores go to `runs/`. The repository includes only aggregate results and a synthetic test fixture.
 
+### Re-score saved predictions
+
+The comparison script writes both score tables. To regenerate only the partial-validation table without calling Ollama, pass the run directory and the original sample file to `scoring.py`:
+
+```bash
+python scoring.py runs/RUN_ID --file data/comparison-30-HASH.jsonl
+```
+
+Replace the placeholders with your local paths. The script checks the sample hash and leaves the strict scores unchanged.
+
 ## Dataset
 
 [SciERC](https://nlp.cs.washington.edu/sciIE/) — Yi Luan, Luheng He, Mari Ostendorf and Hannaneh Hajishirzi (2018). [Multi-Task Identification of Entities, Relations, and Coreference for Scientific Knowledge Graph Construction](https://aclanthology.org/D18-1360/). EMNLP.

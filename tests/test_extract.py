@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 from extract import MODES, payload, run
 from scierc import relation, sentences
-from scoring import SCHEMA, decode, micro_scores
+from scoring import SCHEMA, decode, micro_scores, score_output
 
 DEMO = Path(__file__).with_name("demo.jsonl")
 
@@ -67,3 +67,26 @@ class ExtractionTests(unittest.TestCase):
             for row in rows:
                 self.assertEqual(float(row["entity_f1"]), 1)
                 self.assertEqual(float(row["relation_f1"]), 1)
+
+    def test_partial_validation_preserves_original_indices(self):
+        raw = json.dumps({
+            "entities": [
+                {"start": 0, "end": 0, "label": "Method"},
+                {"start": 8, "end": 8, "label": "Task"},
+                {"start": 2, "end": 2, "label": "Task"},
+            ],
+            "relations": [
+                {"head": 0, "tail": 2, "label": "USED-FOR"},
+                {"head": 0, "tail": 1, "label": "PART-OF"},
+                {"head": 0, "tail": 16, "label": "COMPARE"},
+            ],
+        })
+        self.assertEqual(score_output(raw, 3), (2, (set(), set()), 3))
+        stage, (entities, links), dropped = score_output(raw, 3, strict=False)
+        self.assertEqual((stage, dropped), (2, 2))
+        self.assertEqual(entities, {(0, 0, "Method"), (2, 2, "Task")})
+        self.assertEqual(links, {(0, 0, 2, 2, "USED-FOR")})
+
+    def test_partial_validation_still_requires_schema(self):
+        for raw in ("{", "{}", '{"entities":[],"relations":[]}'):
+            self.assertEqual(score_output(raw, 1, strict=False), score_output(raw, 1))

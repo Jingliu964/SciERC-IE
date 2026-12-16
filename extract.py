@@ -8,9 +8,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 from scierc import sentences, test_split
-from scoring import SCHEMA, annotations, decode, summarize
+from scoring import MODES, SCHEMA, annotations, decode, summarize
 
-MODES = ["zero-free", "few-free", "zero-schema", "few-schema"]
 INSTRUCTIONS = (
     "Extract scientific entities and relations from the numbered sentence. "
     "Return one JSON object with entities and relations. "
