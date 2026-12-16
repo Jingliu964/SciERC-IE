@@ -1,0 +1,9 @@
+/data/
+/runs/
+__pycache__/
+*.py[cod]
+*.zip
+*.tar.gz
+.env
+.venv/
+.DS_Store

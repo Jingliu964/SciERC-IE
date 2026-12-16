@@ -1,0 +1,1 @@
+{"doc_key":"synthetic","sentences":[["We","use","BERT","for","sentiment","analysis","."],["Accuracy","evaluates","classification","."]],"ner":[[[2,2,"Method"],[4,5,"Task"]],[[7,7,"Metric"],[9,9,"Task"]]],"relations":[[[2,2,4,5,"USED-FOR"]],[[7,7,9,9,"EVALUATE-FOR"]]]}
